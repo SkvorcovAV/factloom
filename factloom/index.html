@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factloom · Мастерская фактов</title><link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script></head>
+<body>
+<header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#134d44"/><path d="M7 10h18M7 16h14M7 22h10M11 7v18M17 7v14M23 7v8" stroke="#adf1bc" stroke-width="2.4"/></svg>Factloom</strong>
+<a href="/docs">API ↗</a><button id="openAccount" class="dark">Ключ участника</button></nav></header>
+<main>
+<div class="intro"><small>МАСТЕРСКАЯ &nbsp; / &nbsp; 01</small>
+<h1>Из текста в датасет</h1>
+<p>Извлекайте факты, сверяйте источники и готовьте вопросы для обучения.</p></div>
+<div class="layout"><div>
+<section><div class="top"><h2>Исходные данные</h2><button class="link" id="sample">Пример с принтером</button></div>
+<div class="tabs"><button class="active" id="asFacts">Факты JSONL</button><button id="asText">Текст и модель</button></div>
+<div id="raw" hidden>
+<label>Фрагмент текста<textarea id="input" rows="5" placeholder="Вставьте текст книги или инструкции"></textarea></label>
+<div class="grid">
+<label>Название источника<input id="title"></label><label>Глава или раздел<input id="locator"></label>
+<label>Объект или произведение<input id="scope"></label><label>Условия или номер главы<input id="condition"></label>
+<label>Тип источника<select id="kind"><option value="manual">Документация</option><option value="book">Книга</option><option value="other">Другое</option></select></label>
+<label>Лицензия на данные<input id="license"></label>
+</div>
+<p id="model"></p><button class="primary" id="extract">Извлечь факты</button></div>
+<div id="editor">
+<label for="facts">По одному объекту JSON в строке</label>
+<textarea spellcheck="false" id="facts" rows="8"></textarea>
+<div class="buttons"><button class="primary" id="preview">Подготовить вопросы</button>
+<label class="file">Открыть файл<input type="file" id="file" accept=".jsonl,.ndjson,.txt"></label></div>
+<p>Для предпросмотра факты обрабатываются на этом сервере без добавления в хранилище.</p></div>
+</section>
+<section id="result" hidden><div class="top"><h2 id="summary"></h2><button class="link" id="save">Скачать QA ↓</button></div><div id="rows"></div></section>
+</div>
+<aside><section class="balance"><small>БАЛАНС УЧАСТНИКА</small><h2><span id="credits">—</span> кредитов</h2>
+<p id="stats">Ключ понадобится для обмена. Экспорт вопросов доступен без регистрации.</p>
+<button id="refresh">Обновить</button> <button id="buy" hidden></button></section>
+<section><h2>Общее хранилище</h2>
+<p>За каждый уникальный факт после проверки вы получите 1 кредит. Скачивание одного нового факта стоит 1 кредит.</p>
+<label class="check"><input type="checkbox" id="rights">Я вправе передать эти записи для распространения, включая платный доступ.</label>
+<button id="submit" class="wide">Отправить на проверку</button>
+<hr><label>Новых фактов, до<input id="limit" type="number" value="10" min="1" max="100"></label>
+<button id="get" class="primary wide">Скачать за кредиты ↓</button>
+<button id="history" class="wide">Восстановить полученные ↓</button>
+<p id="payments">Покупка кредитов отключена.</p></section></aside>
+</div>
+<footer>Factloom 0.1 · MIT <a href="https://github.com/SkvorcovAV/factloom">GitHub ↗</a></footer>
+</main>
+<dialog id="account"><h2>Ключ участника</h2>
+<p>Сохраните новый ключ в надёжном месте. Он даёт доступ к балансу и истории. В браузере он останется до закрытия вкладки.</p>
+<label>Личный ключ<input id="token" autocomplete="off" type="password"></label>
+<div class="buttons"><button id="login" class="primary">Войти</button><button id="register">Создать ключ</button><button id="close">Закрыть</button></div></dialog>
+<div id="notice" role="status" hidden></div></body></html>
